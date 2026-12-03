@@ -6,32 +6,72 @@ toc: false
 sitemap: false
 comments: false
 ---
-# Disclaimer
+Welcome to Docify ("the Software"), accessible via docify.net and docify.xarial.com ("the Website"). By accessing, downloading, installing, or using the Software and Website, you agree to comply with and be bound by these Terms of Use. If you do not agree with these terms, please do not use the Software or Website.
 
-* If any portion of the material on this site is used in other works backlink to https://docify.xarial.com is required.
-* Unless otherwise explicitly stated all code examples are provided under MIT License
-* SolidWorks® is a registered trademark of Dassault Systèmes SolidWorks Corp.
+# Acceptance of Terms
 
-# Terms and Conditions ("Terms")
+By accessing, browsing, or using Docify and the associated Website, you acknowledge that you have read, understood, and agree to be bound by these Terms of Use, as well as any additional terms and policies referenced herein.
 
-Last updated: 11/03/20202
+# Changes to Terms
 
-Please read these Terms and Conditions ("Terms", "Terms and Conditions") carefully before using the https://docify.xarial.com website (the "Service") operated by Xarial Pty Limited ("us", "we", or "our").
+We reserve the right to modify these Terms of Use at any time without prior notice. Changes will be effective immediately upon posting. Your continued use of the Software or Website constitutes acceptance of the updated terms.
 
-Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.
+# Use of the Software and Website
 
-By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.
+You agree to use the Software and Website only for lawful purposes. You are prohibited from:
 
-## Links To Other Web Sites
+* Violating any applicable laws or regulations.
+* Uploading or transmitting any malicious code or content.
+* Using the Software or Website for fraudulent purposes.
+* Attempting to gain unauthorized access to any portion of the Software or Website.
 
-Our Service may contain links to third-party web sites or services that are not owned or controlled by Xarial Pty Limited
+# Intellectual Property
 
-Xarial Pty Limited has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Xarial Pty Limited shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.
+All content on the Website and Software, including text, graphics, logos, code, and software, is the intellectual property of Xarial Pty Ltd or its content suppliers and is protected by copyright, trademark, and other applicable laws. Unauthorized use of the content is prohibited.
 
-## Changes
+If any portion of the material on this site is used in other works, a backlink to https://docify.xarial.com is required.
 
-We reserve the right, at our sole discretion, to modify or replace these Terms at any time. What constitutes a material change will be determined at our sole discretion.
+# User Contributions
 
-## Contact Us
+If you submit content to the Website or Software, you grant Xarial Pty Ltd a non-exclusive, royalty-free, perpetual, and worldwide license to use, reproduce, modify, and distribute your content. You warrant that you own or have the necessary permissions to submit such content.
 
-If you have any questions about these Terms, please [contact us](mailto:info@xarial.com)
+# Disclaimer of Warranties
+
+the Software, Website, and their content are provided "as is" without warranties of any kind, either express or implied. Xarial Pty Ltd disclaims all warranties, including but not limited to the accuracy, reliability, or completeness of any information provided on the Website or through the Software.
+
+Unless otherwise explicitly stated, all code examples are provided under the MIT License.
+
+# Limitation of Liability
+
+In no event shall Xarial Pty Ltd or its affiliates be liable for any direct, indirect, incidental, special, or consequential damages arising out of your use of the Software or Website.
+
+# Third-Party Links
+
+The Website may contain links to third-party websites. Xarial Pty Ltd is not responsible for the content, accuracy, or practices of such websites. Accessing these links is at your own risk.
+
+# Privacy Policy
+
+Your use of the Software and Website is also governed by our [Privacy Policy](/privacy-policy), which explains how we collect, use, and protect your personal information.
+
+# Termination
+
+We reserve the right to terminate or suspend your access to the Software or Website at our sole discretion, without prior notice, for conduct that we believe violates these Terms of Use or is otherwise harmful to the Software, Website, or other users.
+
+# Governing Law
+
+These Terms of Use shall be governed by and construed in accordance with the laws of New South Wales, Australia. Any disputes arising under or in connection with these terms shall be resolved in the courts of New South Wales, Australia.
+
+# Restricted Use in Sanctioned Countries
+
+The use of the Docify software, macros, and services is strictly prohibited in any country or territory that is subject to sanctions, embargoes, or trade restrictions imposed by the Government of Australia. By using these products and services, you represent and warrant that you are not located in, under the control of, or a resident or national of any such sanctioned country or territory. Xarial Pty Ltd reserves the right to terminate access to its products and services immediately if this clause is violated.
+
+# Contact Information
+
+For questions about these Terms of Use, please contact us at:
+
+Email: [info@xarial.com](mailto:info@xarial.com)
+
+By using Docify, you agree to abide by these Terms of Use.
+
+---
+Last updated: 25 Jan 2025

@@ -2,8 +2,14 @@
 og: true
 twitter: true
 linkedin: true
+twitter-card:
+twitter-handle:
+locale:
+site-name:
 ---
 @using RazorLight
+@using System
+@using System.Globalization
 @using Xarial.Docify.Lib.Tools
 @inherits TemplatePage<Xarial.Docify.Base.Context.IContextModel>
 @functions{
@@ -18,6 +24,51 @@ linkedin: true
         [System.Text.Json.Serialization.JsonPropertyName("@context")]
         public string context { get; set; }
     }
+
+    private string ResolveImageUrl(string image)
+    {
+        if (string.IsNullOrEmpty(image))
+        {
+            return image;
+        }
+        else if (Uri.IsWellFormedUriString(image, UriKind.Absolute))
+        {
+            return image;
+        }
+        else if (image.StartsWith("/"))
+        {
+            return Model.Site.GetFullUrl(image);
+        }
+        else
+        {
+            return Model.Page.FullUrl.TrimEnd('/') + "/" + image;
+        }
+    }
+
+    private string ResolveLocale(string locale, string lang)
+    {
+        if (!string.IsNullOrEmpty(locale))
+        {
+            return locale.Replace('-', '_');
+        }
+        else if (!string.IsNullOrEmpty(lang))
+        {
+            try
+            {
+                var cultureName = CultureInfo.CreateSpecificCulture(lang).Name;
+
+                if (!string.IsNullOrEmpty(cultureName))
+                {
+                    return cultureName.Replace('-', '_');
+                }
+            }
+            catch (CultureNotFoundException)
+            {
+            }
+        }
+
+        return "";
+    }
 }
 @{
     var title = Model.Page.Data.GetOrDefault<string>("title");
@@ -30,16 +81,35 @@ linkedin: true
         image = Model.Page.Data.GetOrDefault<string>("image");
     }
 
-    if (!string.IsNullOrEmpty(image))
+    image = ResolveImageUrl(image);
+
+    var siteName = Model.Data.GetOrDefault<string>("site-name");
+
+    if (string.IsNullOrEmpty(siteName))
     {
-        if (!image.StartsWith("/"))
-        {
-            image = Model.Page.FullUrl.TrimEnd('/') + "/" + image;
-        }
+        siteName = Model.Site.MainPage.Data.GetOrDefault<string>("caption");
     }
 
-    var siteTitle = Model.Site.MainPage.Data.GetOrDefault<string>("caption");
-    var siteDescription = Model.Site.MainPage.Data.GetOrDefault<string>("description");
+    if (string.IsNullOrEmpty(siteName))
+    {
+        siteName = Model.Site.MainPage.Data.GetOrDefault<string>("title");
+    }
+
+    var locale = ResolveLocale(Model.Data.GetOrDefault<string>("locale"), lang);
+
+    var twitterCard = Model.Data.GetOrDefault<string>("twitter-card");
+
+    if (string.IsNullOrEmpty(twitterCard))
+    {
+        twitterCard = !string.IsNullOrEmpty(image) ? "summary_large_image" : "summary";
+    }
+
+    var twitterHandle = Model.Data.GetOrDefault<string>("twitter-handle");
+
+    if (!string.IsNullOrEmpty(twitterHandle) && !twitterHandle.StartsWith("@"))
+    {
+        twitterHandle = "@" + twitterHandle;
+    }
 
     var og = Model.Data.Get<bool>("og");
     var twitter = Model.Data.Get<bool>("twitter");
@@ -54,7 +124,7 @@ linkedin: true
             {
                 url = Model.Page.FullUrl,
                 description = description,
-                headline = siteDescription,
+                headline = !string.IsNullOrEmpty(title) ? title : description,
                 image = image,
                 type = "WebPage",
                 context = "http://schema.org"
@@ -63,24 +133,49 @@ linkedin: true
 }
 <title>@title</title>
 <meta name="generator" content="Docify" />
-<meta name="description" content="@description" />
+@if (!string.IsNullOrEmpty(description))
+{
+    <meta name="description" content="@description" />
+}
 <link rel="canonical" href="@Model.Page.FullUrl" />
 @if (og)
 {
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="@title" />
-    <meta property="og:locale" content="@lang" />
-    <meta property="og:description" content="@description" />
+    @if (!string.IsNullOrEmpty(locale))
+    {
+        <meta property="og:locale" content="@locale" />
+    }
+    @if (!string.IsNullOrEmpty(description))
+    {
+        <meta property="og:description" content="@description" />
+    }
     <meta property="og:url" content="@Model.Page.FullUrl" />
-    <meta property="og:site_name" content="@siteTitle" />
-    <meta property="og:image" content="@image" />
+    @if (!string.IsNullOrEmpty(siteName))
+    {
+        <meta property="og:site_name" content="@siteName" />
+    }
+    @if (!string.IsNullOrEmpty(image))
+    {
+        <meta property="og:image" content="@image" />
+    }
 }
 @if (twitter)
 {
-    <meta name="twitter:card" content="@description" />
-    <meta name="twitter:site" content="@Model.Page.FullUrl" />
+    <meta name="twitter:card" content="@twitterCard" />
+    @if (!string.IsNullOrEmpty(twitterHandle))
+    {
+        <meta name="twitter:site" content="@twitterHandle" />
+    }
     <meta name="twitter:title" content="@title" />
-    <meta name="twitter:description" content="@description" />
-    <meta name="twitter:image" content="@image" />
+    @if (!string.IsNullOrEmpty(description))
+    {
+        <meta name="twitter:description" content="@description" />
+    }
+    @if (!string.IsNullOrEmpty(image))
+    {
+        <meta name="twitter:image" content="@image" />
+    }
 }
 @if (linkedin)
 {
